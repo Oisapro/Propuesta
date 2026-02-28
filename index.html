@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¿Quieres ser mi novia?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle, #ffdee9 0%, #b5fffc 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .love-note {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 10px 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            font-family: 'Caveat', cursive;
+            color: #d63384;
+            font-size: 1.2rem;
+            pointer-events: none;
+            z-index: 5;
+            animation: fadeInOut 4s ease-in-out forwards;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            max-width: 150px;
+            text-align: center;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+            15% { opacity: 1; transform: scale(1) translateY(0); }
+            85% { opacity: 1; transform: scale(1) translateY(-20px); }
+            100% { opacity: 0; transform: scale(0.5) translateY(-40px); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            padding: 50px 20px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            z-index: 10;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d63384;
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.8rem, 7vw, 2.8rem);
+            margin: 0;
+            transition: all 0.5s ease;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            position: relative;
+            height: 120px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        #btn-si {
+            background: linear-gradient(45deg, #ff4d6d, #ff758c);
+            color: white;
+            z-index: 10;
+        }
+
+        #btn-no {
+            background: #fff;
+            color: #666;
+            position: relative;
+            z-index: 9;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: #ff4d6d;
+            animation: float linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts" id="hearts-container"></div>
+
+    <div class="container" id="modal">
+        <h1 id="titulo">¿Quieres ser mi novia?</h1>
+        <div class="btn-container" id="controles">
+            <button id="btn-si" onclick="aceptar()">¡SÍ!</button>
+            <button id="btn-no" onmouseover="moverBoton()" ontouchstart="moverBoton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const frases = [
+            "Eres mi persona favorita ✨",
+            "Me encantas ❤️",
+            "La niña de mis ojos 🌹",
+            "Mi lugar seguro 🏠",
+            "Tú y yo, siempre 👩‍❤️‍👨",
+            "Eres increíble 🌟",
+            "Mi mundo entero 🌎",
+            "Haces mi vida mejor 🥰"
+        ];
+
+        function moverBoton() {
+            const x = (Math.random() - 0.5) * 250;
+            const y = (Math.random() - 0.5) * 250;
+            btnNo.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function aceptar() {
+            const titulo = document.getElementById('titulo');
+            const controles = document.getElementById('controles');
+            
+            titulo.innerHTML = "¡SABÍA QUE DIRÍAS QUE SÍ! 😍<br><span style='font-size: 1.5rem'>Te quiero muchísimo ❤️</span>";
+            controles.style.display = 'none';
+
+            const duration = 15 * 1000; 
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return confetti({ ...defaults, particleCount: 40, origin: { x: Math.random(), y: Math.random() - 0.2 } });
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+            }, 250);
+
+            setInterval(crearCorazon, 100);
+        }
+
+        function crearCorazon() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '105vh';
+            heart.style.fontSize = Math.random() * (25 - 12) + 12 + 'px';
+            const duration = Math.random() * (5 - 3) + 3;
+            heart.style.animationDuration = duration + 's';
+            container.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+
+        function crearNota() {
+            const nota = document.createElement('div');
+            nota.className = 'love-note';
+            nota.innerText = frases[Math.floor(Math.random() * frases.length)];
+            const side = Math.random() > 0.5 ? 'left' : 'right';
+            nota.style[side] = Math.random() * 20 + 'vw';
+            nota.style.top = Math.random() * 80 + 'vh';
+            document.body.appendChild(nota);
+            setTimeout(() => { nota.remove(); }, 4000);
+        }
+
+        setInterval(crearCorazon, 400);
+        setInterval(crearNota, 2000);
+    </script>
+</body>
+</html>
